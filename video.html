@@ -1,207 +1,427 @@
 <!DOCTYPE html>
-<html lang="es" data-duration="20">
+<html lang="es" data-duration="24">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1080, height=1920">
-<title>Video TikTok Shop</title>
+<title>Licuadora Portátil USB</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
+
+  html, body {
     width: 1080px;
     height: 1920px;
-    background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #0f0f23 100%);
-    font-family: 'Inter', system-ui, sans-serif;
     overflow: hidden;
+    background: #0b0b0f;
     color: #fff;
+    font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
+
+  /* ---------- escenas ---------- */
   .scene {
     position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    inset: 0;
     opacity: 0;
-    animation: fadeIn 0.8s ease forwards;
-  }
-  .scene-1 { animation-delay: 0s; }
-  .scene-2 { animation-delay: 5s; }
-  .scene-3 { animation-delay: 10s; }
-  .scene-4 { animation-delay: 15s; }
-
-  .product-img {
-    width: 600px;
-    height: 600px;
-    object-fit: contain;
-    border-radius: 30px;
-    box-shadow: 0 0 60px rgba(255, 100, 150, 0.4);
-    animation: float 3s ease-in-out infinite;
-  }
-  .title {
-    font-size: 72px;
-    font-weight: 800;
-    text-align: center;
-    margin-top: 40px;
-    background: linear-gradient(90deg, #ff6b9d, #c084fc);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .subtitle {
-    font-size: 36px;
-    color: #aaa;
-    margin-top: 20px;
-    text-align: center;
-  }
-  .price {
-    font-size: 80px;
-    font-weight: 900;
-    color: #4ade80;
-    margin-top: 30px;
-  }
-  .cta {
-    font-size: 48px;
-    font-weight: 700;
-    background: linear-gradient(90deg, #ff6b9d, #c084fc);
-    padding: 20px 60px;
-    border-radius: 50px;
-    margin-top: 40px;
-    animation: pulse 1.5s ease-in-out infinite;
-  }
-  .feature {
-    font-size: 42px;
-    color: #e0e0e0;
-    margin: 15px 0;
-    opacity: 0;
-    animation: slideIn 0.6s ease forwards;
-  }
-  .feature:nth-child(1) { animation-delay: 0.2s; }
-  .feature:nth-child(2) { animation-delay: 0.4s; }
-  .feature:nth-child(3) { animation-delay: 0.6s; }
-  .feature:nth-child(4) { animation-delay: 0.8s; }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
-  }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-  }
-  @keyframes slideIn {
-    from { opacity: 0; transform: translateX(-50px); }
-    to { opacity: 1; transform: translateX(0); }
+    overflow: hidden;
   }
 
-  /* Scene visibility control */
-  .scene-1 { animation: scene1 5s forwards; }
-  .scene-2 { animation: scene2 5s forwards; animation-delay: 5s; opacity: 0; }
-  .scene-3 { animation: scene3 5s forwards; animation-delay: 10s; opacity: 0; }
-  .scene-4 { animation: scene4 5s forwards; animation-delay: 15s; opacity: 0; }
+  .s1 { animation: show 3s linear 0s forwards; }
+  .s2 { animation: show 4s linear 3s forwards; }
+  .s3 { animation: show 5s linear 7s forwards; }
+  .s4 { animation: show 5s linear 12s forwards; }
+  .s5 { animation: show 4s linear 17s forwards; }
+  .s6 { animation: showEnd 3s linear 21s forwards; }
 
-  @keyframes scene1 {
-    0% { opacity: 0; }
-    10% { opacity: 1; }
-    80% { opacity: 1; }
+  @keyframes show {
+    0%   { opacity: 0; }
+    5%   { opacity: 1; }
+    95%  { opacity: 1; }
     100% { opacity: 0; }
   }
-  @keyframes scene2 {
-    0% { opacity: 0; }
-    10% { opacity: 1; }
-    80% { opacity: 1; }
-    100% { opacity: 0; }
-  }
-  @keyframes scene3 {
-    0% { opacity: 0; }
-    10% { opacity: 1; }
-    80% { opacity: 1; }
-    100% { opacity: 0; }
-  }
-  @keyframes scene4 {
-    0% { opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
+  @keyframes showEnd {
+    0%   { opacity: 0; }
+    5%   { opacity: 1; }
     100% { opacity: 1; }
   }
 
-  .particles {
+  /* ---------- fotos ---------- */
+  .bg {
     position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: zoom 9s ease-out forwards;
   }
-  .particle {
+  @keyframes zoom {
+    from { transform: scale(1); }
+    to   { transform: scale(1.14); }
+  }
+
+  .veil {
     position: absolute;
-    width: 6px; height: 6px;
-    background: rgba(255, 107, 157, 0.6);
-    border-radius: 50%;
-    animation: rise 4s linear infinite;
+    inset: 0;
+    background: linear-gradient(180deg,
+      rgba(0,0,0,.55) 0%,
+      rgba(0,0,0,.10) 35%,
+      rgba(0,0,0,.35) 62%,
+      rgba(0,0,0,.92) 100%);
   }
-  @keyframes rise {
-    0% { transform: translateY(100vh) scale(0); opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+
+  /* ---------- textos ---------- */
+  .top {
+    position: absolute;
+    top: 150px;
+    left: 70px;
+    right: 70px;
+  }
+
+  .kicker {
+    display: inline-block;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #0b0b0f;
+    background: #ffd166;
+    padding: 14px 28px;
+    border-radius: 8px;
+    opacity: 0;
+    animation: pop .45s cubic-bezier(.2,1.4,.4,1) forwards;
+  }
+
+  .headline {
+    font-size: 104px;
+    line-height: 1.02;
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin-top: 34px;
+    text-shadow: 0 8px 40px rgba(0,0,0,.75);
+  }
+
+  .headline .w {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: wordIn .38s cubic-bezier(.2,1.3,.4,1) forwards;
+  }
+
+  @keyframes wordIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(.8); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .accent { color: #ffd166; }
+
+  /* ---------- subtitulo ---------- */
+  .sub {
+    position: absolute;
+    left: 60px;
+    right: 60px;
+    bottom: 210px;
+    text-align: center;
+    font-size: 62px;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    text-shadow:
+      0 0 18px rgba(0,0,0,.95),
+      0 4px 0 rgba(0,0,0,.85),
+      0 0 60px rgba(0,0,0,.9);
+  }
+  .sub .w {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(18px) scale(.96);
+    animation: wordIn .3s ease-out forwards;
+  }
+
+  /* ---------- escena 3: producto ---------- */
+  .s3 { background: #f4f1ec; }
+  .s3 .bg { object-fit: contain; padding: 120px 40px 380px; animation: none; }
+  .s3 .headline { color: #14141a; text-shadow: none; }
+  .s3 .sub { color: #14141a; text-shadow: none; bottom: 150px; }
+
+  .priceTag {
+    position: absolute;
+    top: 150px;
+    right: 70px;
+    background: #ff4d6d;
+    color: #fff;
+    font-size: 40px;
+    font-weight: 900;
+    padding: 18px 30px;
+    border-radius: 999px;
+    transform: rotate(6deg);
+    opacity: 0;
+    animation: pop .4s cubic-bezier(.2,1.4,.4,1) 0.4s forwards;
+  }
+
+  /* ---------- escena 4: beneficios ---------- */
+  .s4 .shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+  }
+  .s4 .shot.a { animation: sub4 1.3s linear 12s forwards; }
+  .s4 .shot.b { animation: sub4 1.3s linear 13.25s forwards; }
+  .s4 .shot.c { animation: sub4 1.3s linear 14.5s forwards; }
+  .s4 .shot.d { animation: sub4 1.3s linear 15.75s forwards; }
+
+  @keyframes sub4 {
+    0%   { opacity: 0; }
+    12%  { opacity: 1; }
+    88%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  .chip {
+    position: absolute;
+    left: 70px;
+    bottom: 300px;
+    background: #ffd166;
+    color: #0b0b0f;
+    font-size: 54px;
+    font-weight: 900;
+    padding: 22px 40px;
+    border-radius: 16px;
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  .chip.a { animation: chipIn .35s ease-out 12.15s forwards; }
+  .chip.b { animation: chipIn .35s ease-out 13.4s forwards; }
+  .chip.c { animation: chipIn .35s ease-out 14.65s forwards; }
+  .chip.d { animation: chipIn .35s ease-out 15.9s forwards; }
+
+  @keyframes chipIn {
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ---------- escena 5: oferta ---------- */
+  .s5 { background: #101018; }
+  .s5 .bg { object-fit: contain; padding: 90px 40px 620px; opacity: .55; animation: none; }
+
+  .offer {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 300px;
+    text-align: center;
+  }
+  .oldPrice {
+    font-size: 62px;
+    font-weight: 700;
+    color: #9aa0aa;
+    text-decoration: line-through;
+    text-decoration-thickness: 8px;
+    text-decoration-color: #ff4d6d;
+  }
+  .newPrice {
+    font-size: 190px;
+    font-weight: 900;
+    line-height: 1;
+    color: #ffd166;
+    letter-spacing: -6px;
+    margin-top: 10px;
+    text-shadow: 0 0 70px rgba(255,209,102,.35);
+    opacity: 0;
+    animation: pop .5s cubic-bezier(.2,1.4,.4,1) 17.6s forwards;
+  }
+  .save {
+    display: inline-block;
+    margin-top: 26px;
+    background: #ff4d6d;
+    color: #fff;
+    font-size: 44px;
+    font-weight: 900;
+    padding: 16px 36px;
+    border-radius: 999px;
+    opacity: 0;
+    animation: pop .4s cubic-bezier(.2,1.4,.4,1) 18.1s forwards;
+  }
+
+  /* ---------- escena 6: cta ---------- */
+  .s6 .veil {
+    background: linear-gradient(180deg,
+      rgba(0,0,0,.35) 0%,
+      rgba(0,0,0,.55) 55%,
+      rgba(0,0,0,.95) 100%);
+  }
+  .ctaBox {
+    position: absolute;
+    left: 70px; right: 70px;
+    bottom: 250px;
+    text-align: center;
+  }
+  .ctaBtn {
+    display: inline-block;
+    background: #ff4d6d;
+    color: #fff;
+    font-size: 74px;
+    font-weight: 900;
+    padding: 34px 64px;
+    border-radius: 999px;
+    box-shadow: 0 20px 60px rgba(255,77,109,.45);
+    animation: pulse 1.1s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.05); }
+  }
+  .ctaSmall {
+    margin-top: 30px;
+    font-size: 44px;
+    font-weight: 700;
+    color: #e8e8ee;
+    letter-spacing: 1px;
+  }
+  .arrow {
+    font-size: 90px;
+    line-height: 1;
+    margin-top: 10px;
+    animation: bounce 1s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-18px); }
+  }
+
+  /* ---------- barra de progreso ---------- */
+  .bar {
+    position: absolute;
+    left: 0; bottom: 0;
+    height: 10px;
+    width: 100%;
+    background: rgba(255,255,255,.12);
+    z-index: 50;
+  }
+  .barFill {
+    height: 100%;
+    width: 0;
+    background: #ffd166;
+    animation: fill 24s linear forwards;
+  }
+  @keyframes fill {
+    to { width: 100%; }
   }
 </style>
 </head>
 <body>
 
-<!-- Particulas de fondo -->
-<div class="particles" id="particles"></div>
-
-<!-- Escena 1: Producto principal -->
-<div class="scene scene-1">
-  <img src="product1.png" alt="Producto" class="product-img" onerror="this.style.display='none'">
-  <div class="title">Producto Premium</div>
-  <div class="subtitle">La mejor calidad para ti</div>
-</div>
-
-<!-- Escena 2: Caracteristicas -->
-<div class="scene scene-2">
-  <div class="title">Caracteristicas</div>
-  <div style="margin-top: 60px;">
-    <div class="feature">✓ Alta calidad garantizada</div>
-    <div class="feature">✓ Envio rapido</div>
-    <div class="feature">✓ Precio accesible</div>
-    <div class="feature">✓ Satisfaccion garantizada</div>
+<!-- ===== ESCENA 1: GANCHO ===== -->
+<div class="scene s1">
+  <img class="bg" src="img/hook.jpg" alt="">
+  <div class="veil"></div>
+  <div class="top">
+    <div class="kicker" style="animation-delay:.15s">Licuadora portátil</div>
+    <div class="headline">
+      <span class="w" style="animation-delay:.35s">¿Sin</span>
+      <span class="w" style="animation-delay:.55s">tiempo</span>
+      <span class="w" style="animation-delay:.75s">para</span>
+      <span class="w" style="animation-delay:.95s">desayunar?</span>
+    </div>
+  </div>
+  <div class="sub">
+    <span class="w" style="animation-delay:1.3s">Tu</span>
+    <span class="w" style="animation-delay:1.5s">batido</span>
+    <span class="w" style="animation-delay:1.7s">en</span>
+    <span class="w" style="animation-delay:1.9s">30</span>
+    <span class="w" style="animation-delay:2.1s">segundos</span>
   </div>
 </div>
 
-<!-- Escena 3: Precio -->
-<div class="scene scene-3">
-  <div class="title">Oferta Especial</div>
-  <div class="price">$19.99</div>
-  <div class="subtitle">Precio regular: $39.99</div>
-  <div class="cta">Comprar ahora</div>
+<!-- ===== ESCENA 2: PROBLEMA ===== -->
+<div class="scene s2">
+  <img class="bg" src="img/problem.jpg" alt="">
+  <div class="veil"></div>
+  <div class="top">
+    <div class="kicker" style="animation-delay:3.15s;background:#ff4d6d;color:#fff">El problema</div>
+    <div class="headline">
+      <span class="w" style="animation-delay:3.35s">Media</span>
+      <span class="w" style="animation-delay:3.55s">cocina</span>
+      <span class="w" style="animation-delay:3.75s">y</span>
+      <span class="w" style="animation-delay:3.95s">un</span>
+      <span class="w" style="animation-delay:4.15s">lío</span>
+      <span class="w" style="animation-delay:4.35s">de</span>
+      <span class="w" style="animation-delay:4.55s">lavar</span>
+    </div>
+  </div>
+  <div class="sub">
+    <span class="w" style="animation-delay:4.9s">Pesa,</span>
+    <span class="w" style="animation-delay:5.1s">ocupa</span>
+    <span class="w" style="animation-delay:5.3s">y</span>
+    <span class="w" style="animation-delay:5.5s">no</span>
+    <span class="w" style="animation-delay:5.7s">cabe</span>
+    <span class="w" style="animation-delay:5.9s">en</span>
+    <span class="w" style="animation-delay:6.1s">ningún</span>
+    <span class="w" style="animation-delay:6.3s">lado</span>
+  </div>
 </div>
 
-<!-- Escena 4: Llamado a la accion -->
-<div class="scene scene-4">
-  <div class="title">No te lo pierdas</div>
-  <div class="subtitle">Link en la bio</div>
-  <div class="cta">🛒 Compra ya</div>
+<!-- ===== ESCENA 3: PRODUCTO ===== -->
+<div class="scene s3">
+  <img class="bg" src="img/product.jpg" alt="">
+  <div class="priceTag">NUEVA</div>
+  <div class="top">
+    <div class="kicker" style="animation-delay:7.15s">La solución</div>
+    <div class="headline">
+      <span class="w" style="animation-delay:7.35s">Bate</span>
+      <span class="w" style="animation-delay:7.55s">en</span>
+      <span class="w" style="animation-delay:7.75s">30</span>
+      <span class="w" style="animation-delay:7.95s">segundos</span>
+    </div>
+  </div>
+  <div class="sub">
+    <span class="w" style="animation-delay:8.6s">Licuadora</span>
+    <span class="w" style="animation-delay:8.85s">portátil</span>
+    <span class="w" style="animation-delay:9.1s">USB</span>
+  </div>
 </div>
 
-<!-- Audio de voz -->
-<audio src="voice.mp3" autoplay></audio>
+<!-- ===== ESCENA 4: BENEFICIOS ===== -->
+<div class="scene s4">
+  <img class="shot a" src="img/use.jpg" alt="">
+  <img class="shot b" src="img/clean.jpg" alt="">
+  <img class="shot c" src="img/charge.jpg" alt="">
+  <img class="shot d" src="img/bag.jpg" alt="">
+  <div class="veil"></div>
+  <div class="chip a">Se lava sola</div>
+  <div class="chip b">Se lava sola</div>
+  <div class="chip c">Carga por USB</div>
+  <div class="chip d">Cabe en tu mochila</div>
+</div>
 
-<script>
-  // Generar particulas
-  const container = document.getElementById('particles');
-  for (let i = 0; i < 30; i++) {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    p.style.left = Math.random() * 100 + '%';
-    p.style.animationDelay = Math.random() * 4 + 's';
-    p.style.animationDuration = (3 + Math.random() * 3) + 's';
-    container.appendChild(p);
-  }
-</script>
+<!-- ===== ESCENA 5: OFERTA ===== -->
+<div class="scene s5">
+  <img class="bg" src="img/product.jpg" alt="">
+  <div class="top">
+    <div class="kicker" style="animation-delay:17.15s;background:#ff4d6d;color:#fff">Oferta de hoy</div>
+  </div>
+  <div class="offer">
+    <div class="oldPrice">$29.99</div>
+    <div class="newPrice">$19.99</div>
+    <div class="save">AHORRA 33%</div>
+  </div>
+</div>
+
+<!-- ===== ESCENA 6: CTA ===== -->
+<div class="scene s6">
+  <img class="bg" src="img/cta.jpg" alt="">
+  <div class="veil"></div>
+  <div class="ctaBox">
+    <div class="ctaBtn">Toca el carrito</div>
+    <div class="ctaSmall">Pide la tuya hoy</div>
+    <div class="arrow">↑</div>
+  </div>
+</div>
+
+<div class="bar"><div class="barFill"></div></div>
+
+<audio src="audio.mp3" autoplay></audio>
 </body>
 </html>

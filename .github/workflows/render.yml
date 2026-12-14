@@ -6,8 +6,8 @@ on:
     paths:
       - 'video.html'
       - 'voice.txt'
-      - 'product*.png'
-      - 'product*.jpg'
+      - 'img/**'
+      - 'tools/**'
 
 permissions:
   contents: write
@@ -57,6 +57,16 @@ jobs:
           asyncio.run(main())
           "
 
+      - name: Generate music
+        run: python3 tools/music.py
+
+      - name: Mix voice and music
+        run: |
+          ffmpeg -y -i voice.mp3 -i music.wav \
+            -filter_complex "[1:a]volume=0.22,afade=t=out:st=21:d=3[m];[0:a][m]amix=inputs=2:duration=first:dropout_transition=0[a]" \
+            -map "[a]" -c:a libmp3lame -q:a 4 audio.mp3
+          ffprobe -v error -show_entries format=duration -of default=nw=1 audio.mp3
+
       - name: Render video
         run: |
           mkdir -p out
@@ -68,16 +78,17 @@ jobs:
           mkdir -p out/snap
           npx givemotion snapshot video.html -o out/snap || true
           find out/snap -type f
-          mkdir -p snap
-          find out/snap -name '*.png' -exec cp {} snap/sheet.png \;
+          mkdir -p "evidencias/run-${{ github.run_number }}"
+          find out/snap -name '*.png' -exec cp {} "evidencias/run-${{ github.run_number }}/sheet.png" \;
+          cp "evidencias/run-${{ github.run_number }}/sheet.png" evidencias/actual.png || true
 
-      - name: Commit snapshot to repo
+      - name: Commit evidence
         if: always()
         run: |
           git config user.name 'github-actions'
           git config user.email 'actions@github.com'
-          git add snap/ || true
-          git commit -m 'snapshot del video' || true
+          git add evidencias/ || true
+          git commit -m "evidencia run ${{ github.run_number }}" || true
           git push || true
 
       - name: Upload video
