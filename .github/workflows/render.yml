@@ -59,9 +59,19 @@ jobs:
           mkdir -p out
           npx givemotion render video.html -o out/video.mp4 --width 1080 --height 1920
 
+      - name: Snapshot frames
+        if: always()
+        run: |
+          mkdir -p out/snap
+          npx givemotion snapshot video.html -o out/snap || true
+          find out/snap -type f
+
       - name: Upload video
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: video
-          path: out/video.mp4
+          path: |
+            out/video.mp4
+            out/snap
           retention-days: 30
