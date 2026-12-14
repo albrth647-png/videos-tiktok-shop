@@ -46,16 +46,31 @@ jobs:
       - name: Install edge-tts
         run: pip install edge-tts
 
-      - name: Generate voice
+      - name: Generate voice and word timings
         run: |
-          python3 -c "
-          import edge_tts, asyncio
+          python3 - <<'PY'
+          import edge_tts, asyncio, json
           async def main():
               text = open('voice.txt').read()
-              communicate = edge_tts.Communicate(text, 'es-AR-TomasNeural')
-              await communicate.save('voice.mp3')
+              c = edge_tts.Communicate(text, 'es-AR-TomasNeural')
+              words = []
+              with open('voice.mp3', 'wb') as f:
+                  async for chunk in c.stream():
+                      if chunk['type'] == 'audio':
+                          f.write(chunk['data'])
+                      elif chunk['type'] == 'WordBoundary':
+                          words.append({
+                              'text': chunk['text'],
+                              'start': chunk['offset'] / 10000000,
+                              'end': (chunk['offset'] + chunk['duration']) / 10000000,
+                          })
+              json.dump(words, open('words.json', 'w'), ensure_ascii=False)
+              print('words:', len(words))
           asyncio.run(main())
-          "
+          PY
+
+      - name: Inject word timings into video.html
+        run: python3 tools/inject_words.py video.html words.json
 
       - name: Generate music
         run: python3 tools/music.py
@@ -76,10 +91,10 @@ jobs:
         if: always()
         run: |
           mkdir -p out/snap
-          npx givemotion snapshot video.html -o out/snap || true
+          npx givemotion snapshot video.html -o out/snap --sheet-only --cols 4 || true
           find out/snap -type f
           mkdir -p "evidencias/run-${{ github.run_number }}"
-          find out/snap -name '*.png' -exec cp {} "evidencias/run-${{ github.run_number }}/sheet.png" \;
+          cp out/snap/sheet.png "evidencias/run-${{ github.run_number }}/sheet.png" 2>/dev/null || find out/snap -name '*.png' -exec cp {} "evidencias/run-${{ github.run_number }}/sheet.png" \;
           cp "evidencias/run-${{ github.run_number }}/sheet.png" evidencias/actual.png || true
 
       - name: Commit evidence

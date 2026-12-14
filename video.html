@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="es" data-duration="24">
+<html lang="es" data-width="1080" data-height="1920" data-fps="30" data-duration="24" data-safe-zone="shorts">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1080, height=1920">
 <title>Licuadora Portátil USB</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -18,12 +17,7 @@
   }
 
   /* ---------- escenas ---------- */
-  .scene {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    overflow: hidden;
-  }
+  .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
 
   .s1 { animation: show 3s linear 0s forwards; }
   .s2 { animation: show 4s linear 3s forwards; }
@@ -33,214 +27,116 @@
   .s6 { animation: showEnd 3s linear 21s forwards; }
 
   @keyframes show {
-    0%   { opacity: 0; }
-    5%   { opacity: 1; }
-    95%  { opacity: 1; }
-    100% { opacity: 0; }
+    0% { opacity: 0; } 5% { opacity: 1; } 95% { opacity: 1; } 100% { opacity: 0; }
   }
   @keyframes showEnd {
-    0%   { opacity: 0; }
-    5%   { opacity: 1; }
-    100% { opacity: 1; }
+    0% { opacity: 0; } 5% { opacity: 1; } 100% { opacity: 1; }
   }
 
   /* ---------- fotos ---------- */
   .bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
     object-fit: cover;
     animation: zoom 9s ease-out forwards;
   }
-  @keyframes zoom {
-    from { transform: scale(1); }
-    to   { transform: scale(1.14); }
-  }
+  @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.14); } }
 
   .veil {
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     background: linear-gradient(180deg,
-      rgba(0,0,0,.55) 0%,
-      rgba(0,0,0,.10) 35%,
-      rgba(0,0,0,.35) 62%,
-      rgba(0,0,0,.92) 100%);
+      rgba(0,0,0,.60) 0%, rgba(0,0,0,.12) 32%,
+      rgba(0,0,0,.30) 55%, rgba(0,0,0,.92) 100%);
   }
 
   /* ---------- textos ---------- */
-  .top {
-    position: absolute;
-    top: 150px;
-    left: 70px;
-    right: 70px;
-  }
+  .top { position: absolute; top: 150px; left: 70px; right: 70px; }
 
   .kicker {
     display: inline-block;
-    font-size: 34px;
-    font-weight: 700;
-    letter-spacing: 4px;
+    font-size: 34px; font-weight: 700; letter-spacing: 4px;
     text-transform: uppercase;
-    color: #0b0b0f;
-    background: #ffd166;
-    padding: 14px 28px;
-    border-radius: 8px;
+    color: #0b0b0f; background: #ffd166;
+    padding: 14px 28px; border-radius: 8px;
     opacity: 0;
     animation: pop .45s cubic-bezier(.2,1.4,.4,1) forwards;
   }
 
   .headline {
-    font-size: 104px;
-    line-height: 1.02;
-    font-weight: 900;
-    letter-spacing: -2px;
-    margin-top: 34px;
-    text-shadow: 0 8px 40px rgba(0,0,0,.75);
+    font-size: 104px; line-height: 1.02; font-weight: 900;
+    letter-spacing: -2px; margin-top: 34px;
+    text-shadow: 0 8px 40px rgba(0,0,0,.8);
   }
-
   .headline .w {
-    display: inline-block;
-    opacity: 0;
-    transform: translateY(24px);
+    display: inline-block; opacity: 0; transform: translateY(24px);
     animation: wordIn .38s cubic-bezier(.2,1.3,.4,1) forwards;
   }
-
-  @keyframes wordIn {
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes pop {
-    from { opacity: 0; transform: scale(.8); }
-    to   { opacity: 1; transform: scale(1); }
-  }
-
-  .accent { color: #ffd166; }
-
-  /* ---------- subtitulo ---------- */
-  .sub {
-    position: absolute;
-    left: 60px;
-    right: 60px;
-    bottom: 210px;
-    text-align: center;
-    font-size: 62px;
-    font-weight: 900;
-    line-height: 1.15;
-    letter-spacing: -1px;
-    text-shadow:
-      0 0 18px rgba(0,0,0,.95),
-      0 4px 0 rgba(0,0,0,.85),
-      0 0 60px rgba(0,0,0,.9);
-  }
-  .sub .w {
-    display: inline-block;
-    opacity: 0;
-    transform: translateY(18px) scale(.96);
-    animation: wordIn .3s ease-out forwards;
-  }
+  @keyframes wordIn { to { opacity: 1; transform: translateY(0); } }
+  @keyframes pop { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
 
   /* ---------- escena 3: producto ---------- */
   .s3 { background: #f4f1ec; }
-  .s3 .bg { object-fit: contain; padding: 120px 40px 380px; animation: none; }
+  .s3 .bg { object-fit: contain; padding: 150px 30px 560px; animation: none; }
   .s3 .headline { color: #14141a; text-shadow: none; }
-  .s3 .sub { color: #14141a; text-shadow: none; bottom: 150px; }
 
   .priceTag {
-    position: absolute;
-    top: 150px;
-    right: 70px;
-    background: #ff4d6d;
-    color: #fff;
-    font-size: 40px;
-    font-weight: 900;
-    padding: 18px 30px;
-    border-radius: 999px;
-    transform: rotate(6deg);
-    opacity: 0;
-    animation: pop .4s cubic-bezier(.2,1.4,.4,1) 0.4s forwards;
+    position: absolute; top: 150px; right: 70px;
+    background: #ff4d6d; color: #fff;
+    font-size: 40px; font-weight: 900;
+    padding: 18px 30px; border-radius: 999px;
+    transform: rotate(6deg); opacity: 0;
+    animation: pop .4s cubic-bezier(.2,1.4,.4,1) 7.4s forwards;
   }
 
   /* ---------- escena 4: beneficios ---------- */
   .s4 .shot {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; opacity: 0;
   }
   .s4 .shot.a { animation: sub4 1.3s linear 12s forwards; }
   .s4 .shot.b { animation: sub4 1.3s linear 13.25s forwards; }
   .s4 .shot.c { animation: sub4 1.3s linear 14.5s forwards; }
   .s4 .shot.d { animation: sub4 1.3s linear 15.75s forwards; }
-
   @keyframes sub4 {
-    0%   { opacity: 0; }
-    12%  { opacity: 1; }
-    88%  { opacity: 1; }
-    100% { opacity: 0; }
+    0% { opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; }
   }
 
   .chip {
-    position: absolute;
-    left: 70px;
-    bottom: 300px;
-    background: #ffd166;
-    color: #0b0b0f;
-    font-size: 54px;
-    font-weight: 900;
-    padding: 22px 40px;
-    border-radius: 16px;
-    opacity: 0;
-    transform: translateX(-40px);
+    position: absolute; left: 70px; top: 300px;
+    background: #ffd166; color: #0b0b0f;
+    font-size: 54px; font-weight: 900;
+    padding: 22px 40px; border-radius: 16px;
+    opacity: 0; transform: translateX(-40px);
   }
   .chip.a { animation: chipIn .35s ease-out 12.15s forwards; }
   .chip.b { animation: chipIn .35s ease-out 13.4s forwards; }
   .chip.c { animation: chipIn .35s ease-out 14.65s forwards; }
   .chip.d { animation: chipIn .35s ease-out 15.9s forwards; }
-
-  @keyframes chipIn {
-    to { opacity: 1; transform: translateX(0); }
-  }
+  @keyframes chipIn { to { opacity: 1; transform: translateX(0); } }
 
   /* ---------- escena 5: oferta ---------- */
   .s5 { background: #101018; }
-  .s5 .bg { object-fit: contain; padding: 90px 40px 620px; opacity: .55; animation: none; }
+  .s5 .bg { object-fit: contain; padding: 60px 30px 700px; opacity: .5; animation: none; }
 
-  .offer {
-    position: absolute;
-    left: 0; right: 0;
-    bottom: 300px;
-    text-align: center;
-  }
+  .offer { position: absolute; left: 0; right: 0; bottom: 330px; text-align: center; }
   .oldPrice {
-    font-size: 62px;
-    font-weight: 700;
-    color: #9aa0aa;
-    text-decoration: line-through;
-    text-decoration-thickness: 8px;
+    font-size: 62px; font-weight: 700; color: #9aa0aa;
+    text-decoration: line-through; text-decoration-thickness: 8px;
     text-decoration-color: #ff4d6d;
   }
   .newPrice {
-    font-size: 190px;
-    font-weight: 900;
-    line-height: 1;
-    color: #ffd166;
-    letter-spacing: -6px;
-    margin-top: 10px;
+    font-size: 190px; font-weight: 900; line-height: 1;
+    color: #ffd166; letter-spacing: -6px; margin-top: 10px;
     text-shadow: 0 0 70px rgba(255,209,102,.35);
     opacity: 0;
     animation: pop .5s cubic-bezier(.2,1.4,.4,1) 17.6s forwards;
   }
   .save {
-    display: inline-block;
-    margin-top: 26px;
-    background: #ff4d6d;
-    color: #fff;
-    font-size: 44px;
-    font-weight: 900;
-    padding: 16px 36px;
-    border-radius: 999px;
+    display: inline-block; margin-top: 26px;
+    background: #ff4d6d; color: #fff;
+    font-size: 44px; font-weight: 900;
+    padding: 16px 36px; border-radius: 999px;
     opacity: 0;
     animation: pop .4s cubic-bezier(.2,1.4,.4,1) 18.1s forwards;
   }
@@ -248,72 +144,58 @@
   /* ---------- escena 6: cta ---------- */
   .s6 .veil {
     background: linear-gradient(180deg,
-      rgba(0,0,0,.35) 0%,
-      rgba(0,0,0,.55) 55%,
-      rgba(0,0,0,.95) 100%);
+      rgba(0,0,0,.35) 0%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.95) 100%);
   }
-  .ctaBox {
-    position: absolute;
-    left: 70px; right: 70px;
-    bottom: 250px;
-    text-align: center;
-  }
+  .ctaBox { position: absolute; left: 70px; right: 70px; bottom: 260px; text-align: center; }
   .ctaBtn {
     display: inline-block;
-    background: #ff4d6d;
-    color: #fff;
-    font-size: 74px;
-    font-weight: 900;
-    padding: 34px 64px;
-    border-radius: 999px;
+    background: #ff4d6d; color: #fff;
+    font-size: 74px; font-weight: 900;
+    padding: 34px 64px; border-radius: 999px;
     box-shadow: 0 20px 60px rgba(255,77,109,.45);
     animation: pulse 1.1s ease-in-out infinite;
   }
   @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50%      { transform: scale(1.05); }
+    0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); }
   }
   .ctaSmall {
-    margin-top: 30px;
-    font-size: 44px;
-    font-weight: 700;
-    color: #e8e8ee;
-    letter-spacing: 1px;
+    margin-top: 30px; font-size: 44px; font-weight: 700;
+    color: #e8e8ee; letter-spacing: 1px;
   }
-  .arrow {
-    font-size: 90px;
-    line-height: 1;
-    margin-top: 10px;
-    animation: bounce 1s ease-in-out infinite;
-  }
+  .arrow { font-size: 90px; line-height: 1; margin-top: 10px; animation: bounce 1s ease-in-out infinite; }
   @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-18px); }
+    0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); }
+  }
+
+  /* ---------- subtitulos palabra por palabra ---------- */
+  #caps { position: absolute; left: 50px; right: 50px; top: 1290px; height: 260px; }
+  .cap {
+    position: absolute; left: 0; right: 0; top: 0;
+    text-align: center; isolation: isolate;
+    font-size: 86px; font-weight: 900; line-height: 1.12; letter-spacing: -1px;
+  }
+  .cap .w {
+    display: inline-block; padding: 0 .10em;
+    --hl: 0;
+    color: color-mix(in oklab, #0b0b0f calc(var(--hl) * 100%), #ffffff);
+    text-shadow: 0 6px 0 rgba(0,0,0,.55), 0 0 34px rgba(0,0,0,.85);
+  }
+  .cap .pill {
+    position: absolute; left: 0; top: .06em; height: 1.02em;
+    border-radius: .18em; z-index: -1;
+    background: #ffd166;
+    box-shadow: 0 10px 40px rgba(255,209,102,.45);
   }
 
   /* ---------- barra de progreso ---------- */
-  .bar {
-    position: absolute;
-    left: 0; bottom: 0;
-    height: 10px;
-    width: 100%;
-    background: rgba(255,255,255,.12);
-    z-index: 50;
-  }
-  .barFill {
-    height: 100%;
-    width: 0;
-    background: #ffd166;
-    animation: fill 24s linear forwards;
-  }
-  @keyframes fill {
-    to { width: 100%; }
-  }
+  .bar { position: absolute; left: 0; bottom: 0; height: 10px; width: 100%; background: rgba(255,255,255,.12); z-index: 50; }
+  .barFill { height: 100%; width: 0; background: #ffd166; animation: fill 24s linear forwards; }
+  @keyframes fill { to { width: 100%; } }
 </style>
 </head>
 <body>
 
-<!-- ===== ESCENA 1: GANCHO ===== -->
+<!-- ===== 1: GANCHO ===== -->
 <div class="scene s1">
   <img class="bg" src="img/hook.jpg" alt="">
   <div class="veil"></div>
@@ -326,16 +208,9 @@
       <span class="w" style="animation-delay:.95s">desayunar?</span>
     </div>
   </div>
-  <div class="sub">
-    <span class="w" style="animation-delay:1.3s">Tu</span>
-    <span class="w" style="animation-delay:1.5s">batido</span>
-    <span class="w" style="animation-delay:1.7s">en</span>
-    <span class="w" style="animation-delay:1.9s">30</span>
-    <span class="w" style="animation-delay:2.1s">segundos</span>
-  </div>
 </div>
 
-<!-- ===== ESCENA 2: PROBLEMA ===== -->
+<!-- ===== 2: PROBLEMA ===== -->
 <div class="scene s2">
   <img class="bg" src="img/problem.jpg" alt="">
   <div class="veil"></div>
@@ -351,19 +226,9 @@
       <span class="w" style="animation-delay:4.55s">lavar</span>
     </div>
   </div>
-  <div class="sub">
-    <span class="w" style="animation-delay:4.9s">Pesa,</span>
-    <span class="w" style="animation-delay:5.1s">ocupa</span>
-    <span class="w" style="animation-delay:5.3s">y</span>
-    <span class="w" style="animation-delay:5.5s">no</span>
-    <span class="w" style="animation-delay:5.7s">cabe</span>
-    <span class="w" style="animation-delay:5.9s">en</span>
-    <span class="w" style="animation-delay:6.1s">ningún</span>
-    <span class="w" style="animation-delay:6.3s">lado</span>
-  </div>
 </div>
 
-<!-- ===== ESCENA 3: PRODUCTO ===== -->
+<!-- ===== 3: PRODUCTO ===== -->
 <div class="scene s3">
   <img class="bg" src="img/product.jpg" alt="">
   <div class="priceTag">NUEVA</div>
@@ -376,27 +241,22 @@
       <span class="w" style="animation-delay:7.95s">segundos</span>
     </div>
   </div>
-  <div class="sub">
-    <span class="w" style="animation-delay:8.6s">Licuadora</span>
-    <span class="w" style="animation-delay:8.85s">portátil</span>
-    <span class="w" style="animation-delay:9.1s">USB</span>
-  </div>
 </div>
 
-<!-- ===== ESCENA 4: BENEFICIOS ===== -->
+<!-- ===== 4: BENEFICIOS ===== -->
 <div class="scene s4">
   <img class="shot a" src="img/use.jpg" alt="">
   <img class="shot b" src="img/clean.jpg" alt="">
   <img class="shot c" src="img/charge.jpg" alt="">
   <img class="shot d" src="img/bag.jpg" alt="">
   <div class="veil"></div>
-  <div class="chip a">Se lava sola</div>
+  <div class="chip a">Bate en segundos</div>
   <div class="chip b">Se lava sola</div>
   <div class="chip c">Carga por USB</div>
   <div class="chip d">Cabe en tu mochila</div>
 </div>
 
-<!-- ===== ESCENA 5: OFERTA ===== -->
+<!-- ===== 5: OFERTA ===== -->
 <div class="scene s5">
   <img class="bg" src="img/product.jpg" alt="">
   <div class="top">
@@ -409,7 +269,7 @@
   </div>
 </div>
 
-<!-- ===== ESCENA 6: CTA ===== -->
+<!-- ===== 6: CTA ===== -->
 <div class="scene s6">
   <img class="bg" src="img/cta.jpg" alt="">
   <div class="veil"></div>
@@ -420,8 +280,67 @@
   </div>
 </div>
 
+<div id="caps"></div>
 <div class="bar"><div class="barFill"></div></div>
 
 <audio src="audio.mp3" autoplay></audio>
+
+<script>
+/* Tiempos exactos de cada palabra. El workflow los escribe aqui. */
+const WORDS = /*WORDS*/[];
+
+(function () {
+  if (!WORDS.length) return;
+  const MAXW = 4;
+  const phrases = [];
+  let cur = [];
+  WORDS.forEach(function (w, i) {
+    const prev = WORDS[i - 1];
+    const pause = prev ? w.start - prev.end : 0;
+    if (cur.length && (cur.length >= MAXW || pause > 0.35 || /[.!?…]$/.test(prev.text))) {
+      phrases.push(cur); cur = [];
+    }
+    cur.push(w);
+  });
+  if (cur.length) phrases.push(cur);
+
+  const box = document.getElementById('caps');
+  const els = phrases.map(function (ph) {
+    const el = document.createElement('div');
+    el.className = 'cap';
+    el.innerHTML = '<i class="pill"></i>' +
+      ph.map(function (w) { return '<span class="w">' + w.text + '</span>'; }).join(' ');
+    box.appendChild(el);
+    return el;
+  });
+
+  const tl = gm.timeline();
+  gm.wait(document.fonts.ready.then(function () {
+    phrases.forEach(function (ph, p) {
+      const el = els[p];
+      const spans = el.querySelectorAll('.w');
+      const pill = el.querySelector('.pill');
+      const next = phrases[p + 1];
+      const rect = function (i) { return { x: spans[i].offsetLeft, width: spans[i].offsetWidth }; };
+
+      tl.fromTo(pill, Object.assign({ opacity: 0, scale: .6 }, rect(0)),
+        Object.assign({ opacity: 1, scale: 1, duration: .2, ease: 'back.out(2)' }, rect(0)),
+        ph[0].start - 0.05);
+
+      ph.forEach(function (w, i) {
+        tl.fromTo(spans[i], { opacity: 0, y: 30, scale: .75 },
+          { opacity: 1, y: 0, scale: 1, duration: .26, ease: 'back.out(2.2)' }, w.start - 0.06);
+        if (i) tl.to(pill, Object.assign({ duration: .12, ease: 'power3.out' }, rect(i)), w.start - 0.1);
+        tl.to(spans[i], { '--hl': 1, scale: 1.06, duration: .06 }, w.start - 0.03)
+          .to(spans[i], { '--hl': 0, scale: 1, duration: .06 },
+            ph[i + 1] ? ph[i + 1].start - 0.1 : w.end + 0.25);
+      });
+
+      if (next) tl.to(el, { y: -40, opacity: 0, duration: .14, ease: 'power2.in' }, next[0].start - 0.16);
+      else tl.to(el, { opacity: 0, duration: .2 }, ph[ph.length - 1].end + 0.4);
+    });
+  }));
+})();
+</script>
 </body>
 </html>
