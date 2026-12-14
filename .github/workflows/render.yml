@@ -23,8 +23,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Verify ffmpeg
-        run: ffmpeg -version | head -1
+      - name: Setup ffmpeg path
+        run: |
+          FFMPEG_PATH=$(which ffmpeg)
+          echo "FFMPEG_PATH=$FFMPEG_PATH"
+          echo "GIVEMOTION_FFMPEG=$FFMPEG_PATH" >> $GITHUB_ENV
 
       - name: Install givemotion
         run: npx givemotion install
