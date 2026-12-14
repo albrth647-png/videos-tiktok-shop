@@ -23,6 +23,9 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Install ffmpeg
+        run: sudo apt-get install -y --no-install-recommends ffmpeg
+
       - name: Setup ffmpeg path
         run: |
           FFMPEG_PATH=$(which ffmpeg)
